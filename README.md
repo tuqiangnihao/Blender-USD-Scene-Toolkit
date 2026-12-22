@@ -6,7 +6,7 @@
   <img width="720" src="assets/wafer.gif" alt="晶圆检测设备的机械臂取放与滑台移动动画">
 </p>
 
-[English](docs/README.en.md) · [下载 USDC 与贴图](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test_prepared_02_physics.zip) · [下载 Blender 工程](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test.blend) · [安装插件](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/usd_scene_toolkit.zip) · [源代码 ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/archive/refs/tags/v1.0.0.zip)
+[English](docs/README.en.md) · [下载 USDC 与贴图](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test_prepared_02_physics.zip) · [下载 Blender 工程](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test.blend) · [安装插件](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/usd_scene_toolkit.zip) · [源代码 ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/archive/refs/heads/main.zip)
 
 *动图使用处理后的 Blender 工程加速回放，每 6 帧取一帧。展示用的相机和地面仅用于渲染预览。*
 
@@ -27,7 +27,7 @@
 
 ## 从 Blender 工程复现
 
-[插件 ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/usd_scene_toolkit.zip) 用于在 Blender 内分步操作。[源码包](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/archive/refs/tags/v1.0.0.zip) 还包含后台处理、USD 后处理和验证脚本。下载 [wafer_test.blend](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test.blend) 后放到解压的源码根目录下新建的 `demo/` 中。发布版已打包工程所需的图像，移除了本机 CAD 来源路径。
+[插件 ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/usd_scene_toolkit.zip) 用于在 Blender 内分步操作。[源码包](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/archive/refs/heads/main.zip) 还包含后台处理、USD 后处理和验证脚本。下载 [wafer_test.blend](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test.blend) 后放到解压的源码根目录下新建的 `demo/` 中。发布版已打包工程所需的图像，移除了本机 CAD 来源路径。
 
 ### 配置外部 Python
 
@@ -82,7 +82,7 @@ if ($LASTEXITCODE) { throw "Joint authoring failed" }
 
 ## 材质和适用范围
 
-- 贴图计算读取受支持的 Principled BSDF 输入链。常规输出为 2K，部分高频法线为 4K。高度图经过模糊和色阶处理，再结合凹凸强度与距离转成 OpenGL 切线空间法线。法线用 16 位 PNG，普通颜色和粗糙度用 JPEG，透明遮罩用 PNG，超出常规范围的发光用 EXR。
+- 贴图计算读取受支持的 Principled BSDF 输入链。常规输出为 2K，部分高频法线为 4K。转换器沿用高度输入中已有的色阶和映射，结合凹凸强度与距离生成 OpenGL 切线空间法线。法线用 16 位 PNG，普通颜色和粗糙度用 JPEG，透明遮罩用 PNG，超出常规范围的发光用 EXR。
 - 在 Blender 文本编辑器中查看 `USD_Preview_Report`。优先复查方盒投射接缝、程序化噪声和共享材质的纹理尺度。本例重新计算了 16 张贴图，更新了 234 个网格的 UV。
 - 这套流程适合刚性机械装配。软体蒙皮、多轴耦合机构和任意着色器网络都需要人工检查。`--wafer` 只用于此发布示例，检查其他自包含场景时去掉这个参数。
 

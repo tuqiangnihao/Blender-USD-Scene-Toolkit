@@ -6,7 +6,7 @@
   <img width="720" src="../assets/wafer.gif" alt="Wafer transfer arm and inspection stages in motion">
 </p>
 
-[中文](../README.md) · [USDC with textures](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test_prepared_02_physics.zip) · [Blender scene](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test.blend) · [Add-on ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/usd_scene_toolkit.zip) · [Source ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/archive/refs/tags/v1.0.0.zip)
+[中文](../README.md) · [USDC with textures](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test_prepared_02_physics.zip) · [Blender scene](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test.blend) · [Add-on ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/usd_scene_toolkit.zip) · [Source ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/archive/refs/heads/main.zip)
 
 *Accelerated Blender preview sampled every sixth frame. The camera and studio floor were added for the preview only.*
 
@@ -82,7 +82,7 @@ For a slide, the script reads `userProperties:simready:joint:*`, resolves the tw
 
 ## Materials and scope
 
-- The GPU worker evaluates supported Principled BSDF input chains. Standard output is 2K, with 4K for selected high-frequency normals. Height filtering and levels precede OpenGL tangent-space normal calculation with bump strength and distance. Normals use 16-bit PNG, ordinary color and roughness use JPEG, masks use PNG and bright emission can use EXR.
+- The GPU worker evaluates supported Principled BSDF input chains. Standard output is 2K, with 4K for selected high-frequency normals. The worker retains supported ramps and ranges in the height input and uses bump strength and distance to compute OpenGL tangent-space normals. Normals use 16-bit PNG, ordinary color and roughness use JPEG, masks use PNG and bright emission can use EXR.
 - Review `USD_Preview_Report` in Blender's Text Editor. Inspect box seams, procedural noise and texture scale on shared materials. The example computed 16 maps and updated UVs on 234 meshes.
 - This workflow targets rigid mechanical assemblies. Deforming skins, coupled multi-axis mechanisms and arbitrary shader graphs require individual review. Omit `--wafer` for basic dependency checks on other self-contained scenes.
 
