@@ -3,12 +3,16 @@
 **将 Blender 里的工业设备动画转成可在 OpenUSD 中回放、检查和继续编辑的场景。** 以晶圆检测设备为例，保留机械臂的取放轨迹和滑台行程，把材质节点计算结果转成贴图，并将运动轴、关节位置和行程写入 USD。
 
 <p align="center">
-  <img width="720" src="assets/wafer.gif" alt="晶圆检测设备的机械臂取放与滑台移动动画">
+  <img width="70%" src=1280X1280.PNG alt="场景演示">
+</p>
+
+<p align="center">
+  <img width="50%" src=assets/Snipaste_2026-12-22_19-41-34.jpg alt="场景演示">
 </p>
 
 [English](docs/README.en.md) · [下载 USDC 与贴图](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test_prepared_02_physics.zip) · [下载 Blender 工程](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/wafer_test.blend) · [安装插件](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/releases/download/v1.0.0/usd_scene_toolkit.zip) · [源代码 ZIP](https://github.com/tuqiangnihao/Blender-USD-Scene-Toolkit/archive/refs/heads/main.zip)
 
-*动图使用处理后的 Blender 工程加速回放，每 6 帧取一帧。展示用的相机和地面仅用于渲染预览。*
+
 
 ## 直接查看晶圆检测设备
 
@@ -71,7 +75,7 @@ if ($LASTEXITCODE) { throw "Joint authoring failed" }
 | 7. 写入关节和限位标签 | 从相对运动识别单轴滑动和定轴旋转，把父体、轴向、锚点与位置采样写入物体自定义属性。其他动画保留为普通变换。 |
 
 <p align="center">
-  <img width="720" src="assets/detail.jpg" alt="第 274 帧的夹爪、滑台和晶圆局部">
+  <img width="720" src="assets/wafer.gif" alt="wafertest">
 </p>
 
 ### 导出和写入 USD 关节
