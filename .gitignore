@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.blend*
+*.usdc
+*.zip
+.usd_prepare_history/
+demo/
+dist/
+preview_texture/
+textures/
